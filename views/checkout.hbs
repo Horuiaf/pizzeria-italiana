@@ -1,0 +1,146 @@
+<header class="bg-white py-4 shadow-sm text-center">
+  <img src="/Images/logo.webp" alt="Pizzeria Italiana Logo" width="90" class="mb-2">
+  <h1>Checkout</h1>
+</header>
+
+<main class="container my-5">
+
+  <!-- CART SUMMARY -->
+  <section class="mb-5">
+    <h2>Your Order</h2>
+
+    <ul id="cart-items" class="list-group mb-3"></ul>
+
+    <p class="fw-bold">
+      Total: €<span id="total">0.00</span>
+    </p>
+  </section>
+
+  <!-- USER DETAILS & PAYMENT -->
+  <section class="mb-5">
+    <h2>Delivery & Payment Details</h2>
+
+    <form id="checkout-form" novalidate>
+
+      <!-- USER DETAILS -->
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" id="name" class="form-control" required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="address" class="form-label">Delivery Address</label>
+        <input type="text" id="address" class="form-control" required>
+      </div>
+
+      <!-- PAYMENT -->
+      <h3 class="mt-4">Payment</h3>
+
+      <div class="mb-3">
+        <label for="card" class="form-label">Card Number</label>
+        <input type="text"
+               id="card"
+               class="form-control"
+               placeholder="1234 5678 9012 3456"
+               pattern="[0-9\s]{16,19}"
+               required>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="expiry" class="form-label">Expiry Date (MM/YY)</label>
+          <input type="text"
+                 id="expiry"
+                 class="form-control"
+                 placeholder="MM/YY"
+                 pattern="[0-9]{2}/[0-9]{2}"
+                 required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="cvv" class="form-label">CVV</label>
+          <input type="text"
+                 id="cvv"
+                 class="form-control"
+                 pattern="[0-9]{3}"
+                 required>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="d-flex gap-3 mt-4">
+        <button type="submit" class="btn btn-success">
+          Submit Payment
+        </button>
+
+        <button type="button" id="cancel-order" class="btn btn-outline-danger">
+          Cancel Order
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+</main>
+
+<script>
+const cart = JSON.parse(localStorage.getItem('cart')) || [];
+const user = JSON.parse(localStorage.getItem('user'));
+const list = document.getElementById('cart-items');
+const totalEl = document.getElementById('total');
+let total = 0;
+
+// Autofill user details if available
+if (user) {
+  document.getElementById('name').value = user.username || '';
+  document.getElementById('email').value = user.email || '';
+  document.getElementById('address').value = user.address || '';
+}
+
+// Display cart items
+if (cart.length === 0) {
+  list.innerHTML = '<li class="list-group-item text-center">Your cart is empty.</li>';
+} else {
+  cart.forEach(item => {
+    const li = document.createElement('li');
+    li.className = 'list-group-item d-flex justify-content-between align-items-center';
+    li.innerHTML = `
+      <span>${item.name} (${item.size})</span>
+      <span>€${parseFloat(item.price).toFixed(2)}</span>
+    `;
+    total += parseFloat(item.price);
+    list.appendChild(li);
+  });
+}
+
+totalEl.textContent = total.toFixed(2);
+
+// Submit payment
+document.getElementById('checkout-form').addEventListener('submit', e => {
+  e.preventDefault();
+
+  if (!e.target.checkValidity()) {
+    alert('Please complete all required fields correctly.');
+    return;
+  }
+
+  alert('Thank you for your order!');
+  localStorage.removeItem('cart');
+  window.location.href = '/';
+});
+
+// Cancel order
+document.getElementById('cancel-order').addEventListener('click', () => {
+  if (confirm('Are you sure you want to cancel your order?')) {
+    localStorage.removeItem('cart');
+    window.location.href = '/menu';
+  }
+});
+</script>

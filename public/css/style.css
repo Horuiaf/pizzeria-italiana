@@ -1,0 +1,104 @@
+body {
+  color: #2b2b2b;
+  background-color: #f1ede7;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background-color: #8b1a1a;
+  color: #ffffff;
+  border-bottom: 5px solid #6f1414;
+}
+
+header h1 {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #8b1a1a;
+  padding: 12px 30px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+/* Navigation */
+.navbar {
+  background-color: #efe9e1;
+  border-bottom: 4px solid #8b1a1a;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: #8b1a1a;
+}
+
+.navbar-brand:hover {
+  color: #6f1414;
+}
+
+.nav-link {
+  color: #2b2b2b;
+}
+
+.nav-link:hover {
+  color: #8b1a1a;
+}
+
+.nav-link.active {
+  font-weight: bold;
+  text-decoration: underline;
+  color: #8b1a1a;
+}
+
+/* Content */
+section {
+  background: #fffdfa;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+section h2 {
+  color: #8b1a1a;
+}
+
+/* Images */
+img {
+  border-radius: 12px;
+}
+
+img:hover {
+  transform: scale(1.02);
+  transition: 0.3s ease;
+}
+
+/* Forms */
+.required {
+  color: #b22222;
+  font-weight: bold;
+}
+
+.form-control:focus {
+  border-color: #8b1a1a;
+  box-shadow: 0 0 0 0.2rem rgba(139, 26, 26, 0.25);
+}
+
+/* Tables */
+table {
+  background: #ffffff;
+}
+
+th {
+  background-color: #8b1a1a;
+  color: white;
+}
+
+/* Footer */
+footer {
+  background-color: #8b1a1a;
+  color: white;
+  text-align: center;
+  padding: 14px;
+  font-weight: bold;
+  margin-top: 40px;
+}

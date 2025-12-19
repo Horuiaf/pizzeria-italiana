@@ -1,0 +1,118 @@
+/* VARIABLES */
+$body-color: #444;
+$primary-red: #b22222;
+$accent-green: #0aa05a;
+$soft-bg: #faf7f2;
+
+/* GLOBAL*/
+body {
+  color: $body-color;
+  background-color: $soft-bg;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* HEADER */
+header {
+  background-image: url("../Images/restaurant.jpg");
+  background-size: cover;
+  background-position: center;
+  min-height: 220px;
+  color: white;
+  border-bottom: 5px solid $primary-red;
+}
+
+header h1 {
+  background-color: rgba(0, 0, 0, 0.45);
+  padding: 12px 30px;
+  border-radius: 10px;
+}
+
+/* NAVIGATION*/
+.navbar {
+  border-bottom: 4px solid $primary-red;
+}
+
+.navbar-brand {
+  font-weight: bold;
+}
+
+.nav-link.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* CONTENT SECTIONS*/
+section {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+section h2 {
+  color: $primary-red;
+}
+
+/* SIDEBAR*/
+aside {
+  background-color: white;
+  border: 3px solid $primary-red;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+aside ul {
+  padding: 0;
+}
+
+aside li {
+  list-style: none;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: $primary-red;
+}
+
+/* MEDIA */
+img {
+  border-radius: 12px;
+}
+
+img:hover {
+  transform: scale(1.02);
+  transition: 0.3s ease;
+}
+
+iframe {
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+/* FORMS */
+.form-control:focus {
+  border-color: $primary-red;
+  box-shadow: 0 0 0 0.2rem rgba(178, 34, 34, 0.25);
+}
+
+/* TABLES */
+table {
+  background: white;
+}
+
+th {
+  background-color: #007bff;
+  color: white;
+}
+
+/* 
+   FOOTER*/
+footer {
+  background-color: $primary-red;
+  color: white;
+  text-align: center;
+  padding: 14px;
+  font-weight: bold;
+  margin-top: 40px;
+}
